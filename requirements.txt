@@ -1,6 +1,4 @@
-@(
-"fastapi==0.168.0"
-"uvicorn==0.54.0"
-"numpy==2.5.2"
-"llama-cpp-python==0.3.38"
-) | Set-Content requirements.txt -Encoding ascii
+fastapi==0.168.0
+uvicorn==0.54.0
+numpy==2.5.2
+llama-cpp-python==0.3.38
