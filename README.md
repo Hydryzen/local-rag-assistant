@@ -41,7 +41,6 @@ Qwen3.5 Generator
 Answer + Sources
 ```
 
-The application uses a local NumPy-based vector store. It does not require an external vector database.
 
 ## Technology Stack
 
@@ -98,7 +97,6 @@ Place both models inside:
 ~/Desktop/ia/qwen 3.5/
 ```
 
-Alternatively, configure a custom model directory using the `MODEL_DIR` environment variable.
 
 ## Installation
 
