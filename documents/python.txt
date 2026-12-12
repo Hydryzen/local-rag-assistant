@@ -1,0 +1,155 @@
+
+PYTHON — TECHNICAL REFERENCE
+
+1. INTRODUCTION
+
+Python is a high-level, interpreted, general-purpose programming language.
+It emphasizes readability and simplicity through its syntax.
+
+Python is commonly used in:
+- Backend development
+- Data science and machine learning
+- Automation and scripting
+- Artificial intelligence
+- Web development
+- Scientific computing
+
+2. VARIABLES AND DATA TYPES
+
+Python is dynamically typed. Variables do not require explicit type declarations.
+
+Example:
+
+name = "Alice"
+age = 25
+height = 1.75
+is_student = True
+
+Common built-in types:
+
+- int: integer numbers
+- float: decimal numbers
+- str: text
+- bool: Boolean values
+- list: mutable ordered collection
+- tuple: immutable ordered collection
+- dict: key-value mapping
+- set: unordered collection of unique elements
+
+3. CONTROL FLOW
+
+Conditional statements:
+
+age = 20
+
+if age >= 18:
+    print("Adult")
+else:
+    print("Minor")
+
+Loops:
+
+for number in range(5):
+    print(number)
+
+while loops execute while a condition remains true.
+
+4. FUNCTIONS
+
+Functions are defined using the def keyword.
+
+def calculate_area(width, height):
+    return width * height
+
+result = calculate_area(5, 3)
+print(result)
+
+Python supports default arguments, keyword arguments,
+lambda expressions and recursive functions.
+
+5. DATA STRUCTURES
+
+Lists:
+
+numbers = [10, 20, 30]
+numbers.append(40)
+
+Dictionaries:
+
+person = {
+    "name": "Alice",
+    "age": 25
+}
+
+print(person["name"])
+
+6. OBJECT-ORIENTED PROGRAMMING
+
+Python supports classes, objects, inheritance,
+encapsulation and polymorphism.
+
+Example:
+
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def speak(self):
+        return "Unknown sound"
+
+class Dog(Animal):
+    def speak(self):
+        return "Woof"
+
+dog = Dog("Rex")
+print(dog.speak())
+
+7. EXCEPTION HANDLING
+
+Exceptions are handled using try, except and finally.
+
+try:
+    result = 10 / 0
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+finally:
+    print("Execution finished")
+
+8. MODULES AND PACKAGES
+
+Python modules allow code to be organized into reusable files.
+
+Example:
+
+import math
+
+print(math.sqrt(25))
+
+Packages organize multiple modules into directories.
+
+9. MEMORY MANAGEMENT
+
+Python automatically manages memory through reference counting
+and garbage collection in its standard implementation, CPython.
+
+Developers generally do not manually allocate and free memory
+for ordinary Python objects.
+
+10. ADVANTAGES AND LIMITATIONS
+
+Advantages:
+- Readable and concise syntax.
+- Large ecosystem of libraries.
+- Fast prototyping and development.
+- Strong support for AI and data science.
+
+Limitations:
+- Generally slower execution than compiled languages such as C.
+- Higher memory overhead in many workloads.
+- The Global Interpreter Lock can limit parallel execution
+  of Python bytecode in standard CPython builds.
+
+11. COMMON APPLICATIONS
+
+Python is widely used in artificial intelligence, automation,
+backend services, data processing and scientific computing.

@@ -1,0 +1,188 @@
+
+C — TECHNICAL REFERENCE
+
+1. INTRODUCTION
+
+C is a general-purpose, procedural programming language
+originally developed by Dennis Ritchie at Bell Laboratories.
+
+It provides low-level memory access while retaining
+high-level programming constructs.
+
+C is commonly used in:
+- Operating systems
+- Embedded systems
+- Device drivers
+- Compilers
+- Systems programming
+- Performance-critical applications
+
+2. VARIABLES AND DATA TYPES
+
+C is statically typed. Variables must have declared types.
+
+Example:
+
+#include <stdio.h>
+
+int main(void) {
+    int age = 25;
+    float height = 1.75f;
+    char initial = 'A';
+
+    printf("%d\n", age);
+    printf("%f\n", height);
+    printf("%c\n", initial);
+
+    return 0;
+}
+
+Common types:
+
+- char: character and small integer type
+- int: integer
+- float: single-precision floating-point
+- double: double-precision floating-point
+- void: absence of a value or type
+
+3. CONTROL FLOW
+
+Conditional statements:
+
+int age = 20;
+
+if (age >= 18) {
+    printf("Adult\n");
+} else {
+    printf("Minor\n");
+}
+
+Loops:
+
+for (int i = 0; i < 5; i++) {
+    printf("%d\n", i);
+}
+
+C also supports while and do-while loops.
+
+4. FUNCTIONS
+
+Functions allow code to be divided into reusable operations.
+
+Example:
+
+int calculate_area(int width, int height) {
+    return width * height;
+}
+
+int main(void) {
+    int result = calculate_area(5, 3);
+    return 0;
+}
+
+C uses function declarations and definitions.
+Arguments are passed by value.
+
+5. POINTERS
+
+Pointers store memory addresses.
+
+Example:
+
+int number = 10;
+int *pointer = &number;
+
+printf("%d\n", *pointer);
+
+The address-of operator (&) obtains an object's address.
+The dereference operator (*) accesses the object
+pointed to by a pointer.
+
+Pointers are essential for dynamic memory,
+arrays and low-level programming.
+
+6. MEMORY MANAGEMENT
+
+C provides manual dynamic memory allocation
+through functions from stdlib.h.
+
+Example:
+
+#include <stdlib.h>
+
+int *numbers = malloc(5 * sizeof(int));
+
+if (numbers != NULL) {
+    numbers[0] = 10;
+    free(numbers);
+}
+
+Common allocation functions:
+
+- malloc(): allocates uninitialized memory.
+- calloc(): allocates zero-initialized memory.
+- realloc(): changes an allocated memory block's size.
+- free(): releases allocated memory.
+
+Incorrect memory management can cause memory leaks,
+dangling pointers and undefined behavior.
+
+7. ARRAYS AND STRINGS
+
+Arrays store multiple elements of the same type.
+
+int numbers[3] = {10, 20, 30};
+
+C strings are character arrays terminated by '\0'.
+
+Example:
+
+char message[] = "Hello, world!";
+
+8. STRUCTURES
+
+Structures group variables of different types.
+
+struct Person {
+    char name[50];
+    int age;
+};
+
+Example:
+
+struct Person person = {"Alice", 25};
+
+9. COMPILATION
+
+C source code is generally compiled into machine code.
+
+A typical GCC compilation command:
+
+gcc main.c -o program
+
+The compilation process involves:
+- Preprocessing
+- Compilation
+- Assembly
+- Linking
+
+10. ADVANTAGES AND LIMITATIONS
+
+Advantages:
+- High execution performance.
+- Direct memory manipulation.
+- Small runtime requirements.
+- Extensive use in operating systems and embedded software.
+- Portable across many hardware architectures.
+
+Limitations:
+- Manual memory management.
+- No built-in garbage collection.
+- Limited runtime safety checks.
+- Pointer errors can cause undefined behavior.
+- More code is often required for high-level abstractions.
+
+11. COMMON APPLICATIONS
+
+C is widely used in operating systems, kernels,
+embedded firmware, compilers, libraries and hardware-related software.

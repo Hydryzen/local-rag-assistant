@@ -1,0 +1,28 @@
+@'
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local models
+*.gguf
+*.bin
+
+# Generated vector index
+/data/*
+!/data/.gitkeep
+
+# Environment variables and secrets
+.env
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+'@ | Set-Content .gitignore -Encoding utf8

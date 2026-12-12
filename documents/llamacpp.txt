@@ -1,0 +1,66 @@
+Based on the command-line interface (CLI) documentation you provided for **llama.cpp**, here is an explanation of the principal codes (flags) categorized by their function. These flags control how the LLM is loaded, configured, generated, and optimized.
+
+### 1. Core Execution & Model Loading
+These flags tell the program which model to run and how to load it into memory.
+
+*   **`-m` / `--model`**: The path to the GGUF model file (e.g., `llama3.gguf`). This is the most critical flag; without it, no model runs.
+*   **`-lm` / `--load-mode`**: Controls how the model is loaded into RAM.
+    *   `auto`: Default. Uses mmap unless the device doesn't support it.
+    *   `mmap`: Memory-map the model (fast, lazy loading).
+    *   `mlock`: Forces the OS to keep the model in physical RAM (prevents swapping/compressing).
+    *   `dio`: Uses Direct I/O for reading (faster on some SSDs/NVMe).
+*   **`--device`**: Specifies which hardware to use for offloading layers (e.g., `cuda`, `cuda:0`, `cpu`, `hip`).
+    *   `none`: Runs entirely on CPU.
+    *   `auto`: Automatically detects and uses available GPUs/CPU.
+*   **`-ngl` / `--gpu-layers`**: How many layers to keep in VRAM (for multi-GPU setups). `auto` lets the system decide to fit as much as possible.
+
+### 2. Generation Parameters (Sampling)
+These flags control *how* the AI generates text (creativity, randomness, constraints).
+
+*   **`--temperature`**: Controls randomness.
+    *   `0.0`: Deterministic (most likely next token always picked).
+    *   `>1.0`: More creative/random.
+    *   `Default`: 0.8.
+*   **`-s` / `--seed`**: Sets the random number generator seed. Setting this to a specific number (not `-1`) makes the generation reproducible (same seed = same output).
+*   **`--top-k` / `--top-p`**:
+    *   **Top-K**: Only considers the $K$ most probable tokens. (e.g., `40` means consider the 40 most likely words).
+    *   **Top-P**: Nucleus sampling. Considers tokens until the cumulative probability hits $P$. (e.g., `0.95`).
+*   **`--repeat-penalty`**: Penalizes the model for repeating the same sequence of tokens too often.
+*   **`--repeat-last-n`**: Defines how many previous tokens to check for repetition.
+*   **`--grammar` / `--json-schema`**: Constraints to force the model to follow a specific structure (e.g., generating valid JSON or adhering to a BNF grammar).
+*   **`--logit-bias`**: Manually adjusts the probability of specific tokens appearing (e.g., force a newline or avoid a specific character).
+
+### 3. Context & Memory Management
+These flags manage the "working memory" (Context Window) and cache settings.
+
+*   **`-c` / `--ctx-size`**: The maximum size of the prompt context in tokens (default: 0 = loaded from model). Increasing this allows longer conversations but consumes more RAM.
+*   **`-b` / `--batch-size`**: The maximum number of tokens processed in a single batch during inference.
+*   **`-ub` / `--ubatch-size`**: The physical maximum batch size (hardware limit).
+*   **`-t` / `--threads`**: The number of CPU threads to use for generation. Set to `-1` to use all available CPUs.
+*   **`--cache-ram`**: Sets the maximum size of the KV cache in MiB. Reducing this saves RAM but increases generation time.
+
+### 4. Optimization & Offloading
+These flags tell the compiler to use specific hardware features or memory techniques.
+
+*   **`-kv-c` / `--cache-type-k`**: The data type for the Key cache (e.g., `f16`, `q4_0`, `iq2_xl`). Lower precision (smaller numbers) reduces memory usage and speeds up generation but slightly reduces quality.
+*   **`--flash-attn`**: Enables Flash Attention (a kernel optimization for GPUs) to speed up attention calculations significantly.
+*   **`--no-host`**: Bypasses host buffer operations, allowing extra buffers to be used (useful for certain GPU architectures).
+*   **`--fit`**: Automatically adjusts settings (like `--ctx-size`) to fit exactly within available device memory.
+*   **`--swa-full`**: Enables "Swapping and Warming Ahead" (full-size cache), often used for multi-turn conversations.
+
+### 5. Speculative Decoding (Speed Boost)
+These flags allow a smaller "draft" model to predict tokens for a larger "target" model before the full generation happens.
+
+*   **`--spec-draft-model`**: Path to the smaller draft model (e.g., `llama3-draft.gguf`).
+*   **`--spec-draft-n-max`**: The maximum number of tokens the draft model will generate ahead of time per turn.
+*   **`--spec-type`**: The algorithm used for drafting (e.g., `eagle3`, `mtp`, `ngram`, `draft-simple`).
+
+### 6. Interactive & I/O Controls
+These flags control how the user interacts with the program.
+
+*   **`-r` / `--reverse-prompt`**: Stops generation as soon as it sees this text string. Useful for scripts that need to inject text into an ongoing conversation.
+*   **`-sys` / `--system-prompt`**: Sets the system prompt (e.g., "You are a helpful assistant").
+*   **`-n` / `--n-predict`**: Number of tokens to generate. Set to `-1` for infinite generation.
+*   **`-f` / `--file`**: Reads the prompt from an external file instead of typing it.
+*   **`--color`**: Enables colored output to distinguish between the prompt and the AI's reply.
+*   **`--verbose`**: Enables debug logging.
